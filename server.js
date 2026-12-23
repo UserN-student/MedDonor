@@ -63,6 +63,7 @@ app.post('/api/logout', (req, res) =>
 )
 app.get('/api/me', (req, res) => res.json({ ...req.session.staff, today: today() }))
 app.use('/api', require('./routes/records'))
+app.get(['/','/donors','/donors/:id','/donations','/analytics','/audit'],(req,res)=>res.sendFile(path.join(__dirname,'index.html')))
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err)
   const status = err.status || 500
@@ -82,3 +83,4 @@ if (require.main === module) {
   app.listen(port, 'localhost', () => console.log('MedDonor http://localhost:' + port))
 }
 module.exports = app
+
