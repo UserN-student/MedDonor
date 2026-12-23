@@ -63,24 +63,23 @@ app.post('/api/logout', (req, res) =>
 )
 app.get('/api/me', (req, res) => res.json({ ...req.session.staff, today: today() }))
 app.use('/api', require('./routes/records'))
-app.get(['/','/donors','/donors/:id','/donations','/analytics','/audit'],(req,res)=>res.sendFile(path.join(__dirname,'index.html')))
+app.get(['/', '/donors', '/donors/:id', '/donations', '/analytics', '/audit'], (req, res) =>
+  res.sendFile(path.join(__dirname, 'index.html')),
+)
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err)
   const status = err.status || 500
   if (status === 500) console.error(err)
-  res
-    .status(status)
-    .json({
-      error: err.type
-        ? 'Проверьте формат и размер данных'
-        : status === 500
-          ? 'Не удалось выполнить операцию'
-          : err.message,
-    })
+  res.status(status).json({
+    error: err.type
+      ? 'Проверьте формат и размер данных'
+      : status === 500
+        ? 'Не удалось выполнить операцию'
+        : err.message,
+  })
 })
 if (require.main === module) {
   const port = Number(process.env.PORT || 3004)
   app.listen(port, 'localhost', () => console.log('MedDonor http://localhost:' + port))
 }
 module.exports = app
-
